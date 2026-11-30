@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سيستم المقايسات والتحضيرات | شركة إخوة حمدي هارون لشيش الحصيرة</title>
+  <style>
+    /* =========================================================================
+       الهوية البصرية المعمارية الدافئة: نحاسي #B85D3B، أخضر صنوبري #1F5E4B،
+       عاجي #FFFDF9، رملي #F6F3EE
+       ========================================================================= */
+    :root {
+      --bg-sand: #F6F3EE;
+      --bg-ivory: #FFFDF9;
+      --bg-warm: #EDE6DA;
+      --text-main: #1A2128;
+      --text-muted: #4F5963;
+      --text-soft: #6C7680;
+      --border-main: #D5CBB9;
+      --border-light: #E5DEC9;
+
+      --copper: #B85D3B;
+      --copper-dark: #97482B;
+      --copper-soft: #FDF2ED;
+
+      --pine: #1F5E4B;
+      --pine-dark: #164738;
+      --pine-soft: #ECF6F2;
+
+      --amber: #B4690E;
+      --amber-soft: #FEF7EB;
+      --amber-border: #DF9226;
+
+      --crimson: #A12336;
+      --crimson-soft: #FDF0F2;
+
+      --umber: #5B4636;
+      --umber-soft: #F5EFE9;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 2px 6px rgba(26, 33, 40, 0.06);
+      --shadow-md: 0 8px 22px rgba(26, 33, 40, 0.09);
+      --shadow-lg: 0 18px 40px rgba(26, 33, 40, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+      background-color: var(--bg-sand);
+      background-image: linear-gradient(180deg, #E8E0D2 0%, var(--bg-sand) 240px, #FAF7F2 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       الرأس العلوي والمحتوى والتذييل
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #1A2128;
+      color: var(--bg-ivory);
+      border-bottom: 4px solid var(--copper);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--copper), var(--copper-dark));
+      color: var(--bg-ivory);
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 253, 249, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      background: rgba(255, 253, 249, 0.1);
+      color: #F6D5C6;
+      border: 1px solid rgba(184, 93, 59, 0.5);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sync-pill.live {
+      background: rgba(31, 94, 75, 0.35);
+      color: #C3EFE0;
+      border-color: #46B592;
+    }
+
+    .btn-header-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--bg-ivory);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .btn-header-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-switch-user {
+      background: #FFE4E6;
+      color: #9F1239;
+      border: 1px solid #FDA4AF;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .btn-switch-user:hover {
+      background: #FECDD3;
+    }
+
+    .app-main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 20px 52px;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-ivory);
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* =========================================================================
+       التنبيهات الفورية وتنبيه الساعة 5 مساءً
+       ========================================================================= */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 450px;
+      width: calc(100% - 40px);
+    }
+
+    .toast-card {
+      background: #1A2128;
+      color: #FFFFFF;
+      border-right: 5px solid var(--copper);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-card.success {
+      background: #123D30;
+      border-right-color: #34D399;
+    }
+
+    .toast-card.warning {
+      background: #6B3B07;
+      border-right-color: #FBBF24;
+    }
+
+    .toast-card.danger {
+      background: #7F1727;
+      border-right-color: #FB7185;
+    }
+
+    .five-pm-banner {
+      background: var(--amber-soft);
+      border: 2px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 13px 18px;
+      margin-bottom: 20px;
+      color: #6B3B07;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       الشاشة الأولى: شاشة الأسماء المباشرة
+       ========================================================================= */
+    .hero-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--copper-soft);
+      color: var(--copper);
+      border: 1px solid #E5C1B2;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .names-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .names-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .person-card {
+      background: var(--bg-ivory);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      text-align: right;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .person-card:hover {
+      border-color: var(--copper);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .person-card.manager {
+      border-color: #D2C0AE;
+      background: linear-gradient(180deg, var(--bg-ivory) 0%, #F5EFE8 100%);
+    }
+
+    .person-card.manager:hover {
+      border-color: var(--umber);
+    }
+
+    .person-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .person-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--copper-soft);
+      color: var(--copper);
+      border: 2px solid #E9C5B5;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .person-card.manager .person-avatar {
+      background: var(--umber-soft);
+      color: var(--umber);
+      border-color: #DDD0C3;
+    }
+
+    .person-role {
+      background: var(--bg-warm);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .person-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .person-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .person-cta {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--copper);
+    }
+
+    .person-card.manager .person-cta {
+      color: var(--umber);
+    }
+
+    /* =========================================================================
+       شاشة الموظف: العدادات والتبويبات والنماذج والسجلات
+       ========================================================================= */
+    .member-top-bar {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .member-counters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      flex: 1;
+      max-width: 740px;
+    }
+
+    @media (max-width: 820px) {
+      .member-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    .counter-box {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-light);
+      border-right: 4px solid var(--copper);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .counter-box.pine {
+      border-right-color: var(--pine);
+    }
+
+    .counter-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .counter-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-pill {
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--bg-ivory);
+      color: var(--text-muted);
+      border: 2px solid var(--border-main);
+    }
+
+    .tab-pill.active-copper {
+      background: var(--copper);
+      color: #FFFFFF;
+      border-color: var(--copper);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-pill.active-pine {
+      background: var(--pine);
+      color: #FFFFFF;
+      border-color: var(--pine);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .workspace-split {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .surface-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border-main);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.16);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-copper {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--copper);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-copper:hover {
+      background: var(--copper-dark);
+    }
+
+    .btn-pine {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--pine);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-pine:hover {
+      background: var(--pine-dark);
+    }
+
+    /* صندوق تنبيه التطابق أو الفروق البسيطة (~10 سم) */
+    .diff-box {
+      background: var(--amber-soft);
+      border: 2px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .diff-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #6B3B07;
+      margin-bottom: 6px;
+    }
+
+    .diff-desc {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #451A03;
+      margin-bottom: 12px;
+    }
+
+    .diff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-choose-modified {
+      background: #D97706;
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .btn-choose-modified:hover {
+      background: #B45309;
+    }
+
+    .btn-choose-original {
+      background: var(--pine);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .btn-choose-original:hover {
+      background: var(--pine-dark);
+    }
+
+    .btn-choose-cancel {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border-main);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .entries-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .entry-row {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .entry-row:hover {
+      background: var(--bg-ivory);
+      border-color: var(--copper);
+    }
+
+    .badges-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .tag-quote {
+      background: var(--copper-soft);
+      color: var(--copper-dark);
+      border: 1px solid #E6C2B3;
+    }
+
+    .tag-prep {
+      background: var(--pine-soft);
+      color: var(--pine-dark);
+      border: 1px solid #B7DEC9;
+    }
+
+    .tag-original {
+      background: #E8E1D7;
+      color: #362E27;
+    }
+
+    .tag-modified {
+      background: var(--amber-soft);
+      color: #8A4B05;
+      border: 1px solid var(--amber-border);
+    }
+
+    .tag-done {
+      background: var(--pine-soft);
+      color: var(--pine-dark);
+    }
+
+    .tag-pending {
+      background: var(--amber-soft);
+      color: #8A4B05;
+    }
+
+    .entry-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .entry-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border-main);
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-warm);
+    }
+
+    .mini-btn.pine {
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-color: #A6D5C0;
+    }
+
+    .mini-btn.copper {
+      background: var(--copper-soft);
+      color: var(--copper);
+      border-color: #E5B9A7;
+    }
+
+    .mini-btn.danger {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: #F4C4CC;
+    }
+
+    /* =========================================================================
+       لوحة المدير: تقرير يومي بالأعلى، إحصائيات ومقارنات، وتقرير شهري بالأسفل
+       ========================================================================= */
+    .mgr-header-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .daily-report-box {
+      background: var(--bg-ivory);
+      border: 2px solid var(--border-main);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .daily-person-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .daily-person-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .daily-person-card {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border-top: 4px solid var(--copper);
+    }
+
+    .daily-person-card.pine-top {
+      border-top-color: var(--pine);
+    }
+
+    .daily-person-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-main);
+    }
+
+    .trend-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .trend-up {
+      background: var(--pine-soft);
+      color: var(--pine-dark);
+      border: 1px solid #9CD2BC;
+    }
+
+    .trend-down {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid #F3BDC6;
+    }
+
+    .trend-flat {
+      background: var(--bg-ivory);
+      color: var(--text-muted);
+      border: 1px solid var(--border-main);
+    }
+
+    .stat-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px dashed var(--border-main);
+    }
+
+    .stat-line:last-child {
+      border-bottom: none;
+    }
+
+    .stat-bold-copper {
+      font-weight: 800;
+      color: var(--copper-dark);
+    }
+
+    .stat-bold-pine {
+      font-weight: 800;
+      color: var(--pine-dark);
+    }
+
+    .kpi-four {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-four {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--copper);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-box.pine {
+      border-top-color: var(--pine);
+    }
+
+    .kpi-box.umber {
+      border-top-color: var(--umber);
+    }
+
+    .kpi-box.amber {
+      border-top-color: var(--amber);
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* التقرير الشهري في الأسفل */
+    .monthly-report-section {
+      background: var(--bg-ivory);
+      border: 2px solid var(--pine);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .monthly-team-banner {
+      background: var(--pine-soft);
+      border: 1px solid #B3DEC9;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .monthly-team-banner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .month-block {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .month-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .month-members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 880px) {
+      .month-members-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .month-member-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .drill-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 800;
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border-main);
+    }
+
+    .drill-btn.active {
+      background: var(--pine);
+      color: #FFFFFF;
+      border-color: var(--pine);
+    }
+
+    .clients-drill-grid {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-main);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .client-mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+      background: var(--bg-warm);
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       نوافذ منبثقة: صورة التقرير اليومي عبر Canvas وعرض ونسخ الكود
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(26, 33, 40, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 920px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      background: #1A2128;
+      color: #FFFFFF;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-viewer {
+      background: #0B1015;
+      color: #86EFAC;
+      padding: 16px;
+      overflow: auto;
+      flex: 1;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .canvas-stage {
+      padding: 18px;
+      overflow: auto;
+      background: var(--bg-sand);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    #dailyReportCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      background: var(--bg-ivory);
+    }
+  </style>
+</head>
+<body>
+  <!-- رأس الصفحة الثابت -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-mark">HH</div>
+        <div>
+          <div class="brand-title">شركة إخوة حمدي هارون لشيش الحصيرة</div>
+          <div class="brand-sub">سيستم المقايسات والتحضيرات اليومي والشهري</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="headerSyncPill" class="sync-pill">وضع التخزين: محلي (LocalStorage)</span>
+        <button type="button" id="btnShowCodeModal" class="btn-header-light">عرض الكود</button>
+        <button type="button" id="btnChangeName" class="btn-switch-user hidden">تغيير الاسم</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- حاوية التنبيهات المنبثقة -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="app-main">
+    <!-- تنبيه الساعة 5 مساءً عند عدم تسجيل أي إدخال لليوم الحالي -->
+    <div id="fivePmAlertBanner" class="five-pm-banner hidden" role="alert">
+      <span id="fivePmAlertText"></span>
+      <button type="button" id="btnDismissFivePm" class="mini-btn">إخفاء التنبيه</button>
+    </div>
+
+    <!-- 1. شاشة الأسماء المباشرة (تظهر دائماً أولاً عند فتح التطبيق) -->
+    <section id="namesView">
+      <div class="hero-card">
+        <span class="hero-tag">شاشة الأسماء • دخول مباشر</span>
+        <h1 class="hero-title">اختر اسمك للدخول إلى شاشتك الخاصة</h1>
+        <p class="hero-desc">
+          اضغط على البطاقة الخاصة بك لبدء تسجيل المقايسات والتحضيرات أو متابعة التقارير اليومية والشهرية.
+        </p>
+      </div>
+      <div id="namesCardsGrid" class="names-grid"></div>
+    </section>
+
+    <!-- 2. شاشة الموظف (هدى، يوسف، إيمان) -->
+    <section id="memberView" class="hidden">
+      <div class="member-top-bar">
+        <div>
+          <h2 id="memberWelcomeTitle" style="font-size:20px;font-weight:800;">مرحباً</h2>
+          <p id="memberWelcomeSub" style="font-size:13px;color:var(--text-muted);font-weight:600;"></p>
+        </div>
+
+        <div class="member-counters">
+          <div class="counter-box">
+            <div class="counter-label">مقايسات اليوم</div>
+            <div id="mQuotesToday" class="counter-val">0</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-label">مقايسات الشهر</div>
+            <div id="mQuotesMonth" class="counter-val">0</div>
+          </div>
+          <div class="counter-box pine">
+            <div class="counter-label">تحضيرات منفذة اليوم</div>
+            <div id="mPrepToday" class="counter-val">0</div>
+          </div>
+          <div class="counter-box pine">
+            <div class="counter-label">تحضيرات منفذة الشهر</div>
+            <div id="mPrepMonth" class="counter-val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs-row">
+        <button type="button" id="tabQuoteBtn" class="tab-pill active-copper">تسجيل المقايسة</button>
+        <button type="button" id="tabPrepBtn" class="tab-pill">للتحضير</button>
+      </div>
+
+      <div class="workspace-split">
+        <!-- النماذج -->
+        <div>
+          <!-- نموذج تسجيل المقايسة -->
+          <form id="quoteForm" class="surface-card">
+            <h3 class="card-heading">تسجيل المقايسة</h3>
+            <p class="card-sub">أدخل اسم العميل، عدد الفتحات، والمساحة الكلية بالمتر المربع.</p>
+
+            <div class="field-group">
+              <label for="quoteClientInput" class="field-label">اسم العميل *</label>
+              <input
+                type="text"
+                id="quoteClientInput"
+                class="field-input"
+                placeholder="مثال: فيلا أ. محمود السعدني - التجمع"
+                required
+              />
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="quoteOpeningsInput" class="field-label">عدد الفتحات *</label>
+                <input
+                  type="number"
+                  id="quoteOpeningsInput"
+                  class="field-input"
+                  min="1"
+                  step="1"
+                  placeholder="مثال: 6"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="quoteAreaInput" class="field-label">المساحة الكلية (م²) *</label>
+                <input
+                  type="number"
+                  id="quoteAreaInput"
+                  class="field-input"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="مثال: 24.50"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="quoteDateInput" class="field-label">التاريخ</label>
+              <input type="date" id="quoteDateInput" class="field-input" required />
+            </div>
+
+            <!-- تنبيه التطابق أو الفروق البسيطة (~10 سم) مع اختيار معدلة أو أصلية -->
+            <div id="matchDecisionBox" class="diff-box hidden">
+              <div id="matchDecisionTitle" class="diff-title"></div>
+              <div id="matchDecisionDesc" class="diff-desc"></div>
+              <div class="diff-actions">
+                <button type="button" id="btnPickModified" class="btn-choose-modified">معدلة</button>
+                <button type="button" id="btnPickOriginal" class="btn-choose-original">أصلية</button>
+                <button type="button" id="btnCancelDecision" class="btn-choose-cancel">إلغاء</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-copper">حفظ المقايسة</button>
+          </form>
+
+          <!-- نموذج التحضير (اسم العميل وعدد الفتحات فقط بدون مساحة كلية) -->
+          <form id="prepForm" class="surface-card hidden">
+            <h3 class="card-heading">للتحضير</h3>
+            <p class="card-sub">إدخال اسم العميل وعدد الفتحات فقط (بدون مساحة كلية) مع نسب التنفيذ لصاحب المقايسة الأصلية.</p>
+
+            <div class="field-group">
+              <label for="prepClientInput" class="field-label">اسم العميل *</label>
+              <input
+                type="text"
+                id="prepClientInput"
+                class="field-input"
+                list="quotesClientDatalist"
+                placeholder="اكتب أو اختر اسم العميل..."
+                required
+              />
+              <datalist id="quotesClientDatalist"></datalist>
+            </div>
+
+            <div class="field-group">
+              <label for="prepLinkedQuoteSelect" class="field-label">ربط بمقايسة قائمة (اختياري)</label>
+              <select id="prepLinkedQuoteSelect" class="field-input">
+                <option value="">— ربط تلقائي حسب العميل أو تحضير مستقل —</option>
+              </select>
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="prepOpeningsInput" class="field-label">عدد الفتحات *</label>
+                <input
+                  type="number"
+                  id="prepOpeningsInput"
+                  class="field-input"
+                  min="1"
+                  step="1"
+                  placeholder="مثال: 6"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="prepDateInput" class="field-label">التاريخ</label>
+                <input type="date" id="prepDateInput" class="field-input" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;cursor:pointer;">
+                <input type="checkbox" id="prepDoneCheckbox" checked />
+                <span>تسجيل الحالة مباشرة كـ "تم التحضير" (تنفيذ)</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-pine">حفظ التحضير</button>
+          </form>
+        </div>
+
+        <!-- سجل المستخدم -->
+        <div class="surface-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <div>
+              <h3 class="card-heading">سجلي (مقايسات وتحضير)</h3>
+              <p id="memberEntriesCount" class="card-sub" style="border:none;margin:0;padding:0;"></p>
+            </div>
+          </div>
+          <div id="memberEntriesList" class="entries-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. لوحة المدير (م. حمدي هارون): تقرير يومي بالأعلى، إحصائيات، وتقرير شهري بالأسفل -->
+    <section id="managerView" class="hidden">
+      <div class="mgr-header-card">
+        <div>
+          <h2 style="font-size:21px;font-weight:800;">لوحة متابعة المدير — م. حمدي هارون</h2>
+          <p id="mgrStorageNote" style="font-size:12.5px;color:var(--copper-dark);font-weight:700;margin-top:2px;"></p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btnExportExcelCsv" class="mini-btn pine">تصدير Excel (.csv)</button>
+          <button type="button" id="btnDailyReportCanvas" class="mini-btn copper">صورة التقرير اليومي</button>
+          <button type="button" id="btnResetDemoData" class="mini-btn danger">إعادة ضبط البيانات التجريبية</button>
+        </div>
+      </div>
+
+      <!-- أ. التقرير اليومي في الأعلى (لكل شخص: عدد المقايسات وعدد الفتحات، والمنفّذ وعدد الفتحات المنفّذة، ونسبة التنفيذ + مقارنة زادت أو قلت) -->
+      <section class="daily-report-box" aria-label="التقرير اليومي">
+        <div class="section-heading-row">
+          <div>
+            <h3 class="section-heading">التقرير اليومي (المقايسات، الفتحات، نسبة التنفيذ، ومقارنة أمس)</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);font-weight:600;">
+              يعرض لكل عضو عدد المقايسات وعدد الفتحات المعمولة، والمنفّذ وعدد الفتحات المنفّذة، ونسبة التنفيذ وهل زادت أو قلت عن اليوم السابق.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="reportDayPicker" style="font-size:13px;font-weight:800;">يوم التقرير:</label>
+            <input type="date" id="reportDayPicker" class="field-input" style="width:auto;padding:7px 11px;font-size:13px;" />
+          </div>
+        </div>
+
+        <div id="dailyPersonsGrid" class="daily-person-grid"></div>
+      </section>
+
+      <!-- ب. بطاقات المؤشرات العامة والجدول التفصيلي -->
+      <div class="kpi-four">
+        <div class="kpi-box">
+          <div class="kpi-title">المقايسات الكلية</div>
+          <div id="kpiAllQuotes" class="kpi-num">0</div>
+          <div id="kpiAllQuotesSub" class="kpi-sub">إجمالي المساحة: 0.00 م²</div>
+        </div>
+        <div class="kpi-box pine">
+          <div class="kpi-title">اللي اتنفذت (تحضيرات مكتملة)</div>
+          <div id="kpiDoneTotal" class="kpi-num">0</div>
+          <div id="kpiDoneTotalSub" class="kpi-sub">قيد الانتظار: 0</div>
+        </div>
+        <div class="kpi-box umber">
+          <div class="kpi-title">مقايسات اليوم المحدد</div>
+          <div id="kpiDayQuotes" class="kpi-num">0</div>
+          <div id="kpiDayQuotesSub" class="kpi-sub">فتحات اليوم: 0</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-title">إجمالي الشهر الحالي</div>
+          <div id="kpiMonthTotal" class="kpi-num">0</div>
+          <div id="kpiMonthTotalSub" class="kpi-sub">الشهر الحالي</div>
+        </div>
+      </div>
+
+      <!-- السجل الكامل مع الفلاتر -->
+      <div class="surface-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+          <div>
+            <h3 class="card-heading">السجل التفصيلي الكامل</h3>
+            <p class="card-sub" style="border:none;margin:0;padding:0;">تصفية حسب الشخص أو النوع أو الشهر</p>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <select id="mgrFilterPerson" class="field-input" style="width:auto;padding:8px 12px;font-size:13px;">
+              <option value="ALL">كل الأشخاص</option>
+              <option value="هدى">هدى</option>
+              <option value="يوسف">يوسف</option>
+              <option value="إيمان">إيمان</option>
+            </select>
+
+            <select id="mgrFilterType" class="field-input" style="width:auto;padding:8px 12px;font-size:13px;">
+              <option value="ALL">كل الأنواع</option>
+              <option value="quotation">المقايسات</option>
+              <option value="preparation">التحضيرات</option>
+            </select>
+
+            <select id="mgrFilterMonth" class="field-input" style="width:auto;padding:8px 12px;font-size:13px;">
+              <option value="ALL">كل الشهور</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>العميل</th>
+                <th>عدد الفتحات</th>
+                <th>المساحة الكلية</th>
+                <th>التاريخ</th>
+                <th>المسؤول / صاحب المقايسة</th>
+                <th>الحالة / التصنيف</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="mgrFullTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ج. التقرير الشهري في الأسفل (إجمالي الفريق + إحصائيات كل شخص شهرياً + قائمة العملاء) -->
+      <section class="monthly-report-section" aria-label="التقرير الشهري">
+        <h3 class="section-heading" style="margin-bottom:6px;">التقرير الشهري (إجمالي الفريق وإحصائيات كل فرد شهرياً)</h3>
+        <p style="font-size:12.5px;color:var(--text-muted);font-weight:600;margin-bottom:14px;">
+          يعرض إجمالي الفريق كله في الشهر، وكم مقايسة عملها كل شخص وكم نفّذ منها ونسبته، مع إمكانية عرض قائمة العملاء لكل شهر.
+        </p>
+
+        <div id="monthlyTeamBanner" class="monthly-team-banner"></div>
+        <div id="monthlyBlocksContainer"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- نافذة صورة التقرير اليومي عبر Canvas -->
+  <div id="reportCanvasModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="canvasModalTitle">
+    <div class="modal-panel" style="max-width:780px;">
+      <div class="modal-head">
+        <div>
+          <div id="canvasModalTitle" style="font-size:16px;font-weight:800;">صورة التقرير اليومي</div>
+          <div style="font-size:12px;color:#CBD5E1;">تقرير مصور جاهز للحفظ أو المشاركة</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btnDownloadCanvasPng" class="btn-header-light">تحميل PNG</button>
+          <button type="button" id="btnCloseCanvasModal" class="btn-switch-user">إغلاق</button>
+        </div>
+      </div>
+      <div class="canvas-stage">
+        <canvas id="dailyReportCanvas" width="700" height="460"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة عرض ونسخ الكود الكامل -->
+  <div id="codeViewerModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="codeViewerTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div id="codeViewerTitle" style="font-size:16px;font-weight:800;">الكود الكامل للملف (index.html)</div>
+          <div style="font-size:12px;color:#CBD5E1;">نسخ كامل ومباشر بضغطة واحدة</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btnCopySourceCode" class="btn-header-light">نسخ الكود</button>
+          <button type="button" id="btnCloseCodeModal" class="btn-switch-user">إغلاق</button>
+        </div>
+      </div>
+      <pre id="codeViewerPre" class="code-viewer"></pre>
+    </div>
+  </div>
+
+  <footer id="appFooter" class="app-footer">
+    شركة إخوة حمدي هارون لشيش الحصيرة • وضع التخزين: محلي (LocalStorage)
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. إعدادات التخزين المحلي والسحابي (Firebase Realtime DB لمشروع hamdy-haroun)
+         ===================================================================== */
+      const LOCAL_STORAGE_KEY = "hamdy_haroun_shutters_v2";
+      const FIREBASE_NODE_PATH = "/hamdy-haroun-pricing/records.json";
+      const FIREBASE_CONFIG =
+        typeof window !== "undefined" &&
+        window.HAMDY_HAROUN_FIREBASE_CONFIG &&
+        typeof window.HAMDY_HAROUN_FIREBASE_CONFIG === "object" &&
+        window.HAMDY_HAROUN_FIREBASE_CONFIG.databaseURL
+          ? window.HAMDY_HAROUN_FIREBASE_CONFIG
+          : {
+              apiKey: "AIzaSyAc880DPqRx3pzuqMc_YhY6Ux05DnWzvDo",
+              authDomain: "hamdy-haroun.firebaseapp.com",
+              databaseURL: "https://hamdy-haroun-default-rtdb.firebaseio.com",
+              projectId: "hamdy-haroun",
+              storageBucket: "hamdy-haroun.firebasestorage.app",
+              messagingSenderId: "917615862749",
+              appId: "1:917615862749:web:8300e7e04d7310150d2587"
+            };
+
+      const USERS = [
+        {
+          id: "hoda",
+          name: "هدى",
+          role: "فريق المقايسات والتحضير",
+          desc: "تسجيل المقايسات والتحضيرات اليومية والشهرية",
+          isManager: false
+        },
+        {
+          id: "youssef",
+          name: "يوسف",
+          role: "فريق المقايسات والتحضير",
+          desc: "تسجيل المقايسات والتحضيرات اليومية والشهرية",
+          isManager: false
+        },
+        {
+          id: "eman",
+          name: "إيمان",
+          role: "فريق المقايسات والتحضير",
+          desc: "تسجيل المقايسات والتحضيرات اليومية والشهرية",
+          isManager: false
+        },
+        {
+          id: "manager",
+          name: "م. حمدي هارون",
+          role: "إدارة الشركة",
+          desc: "التقارير اليومية والشهرية والإحصائيات والمتابعة الشاملة",
+          isManager: true
+        }
+      ];
+
+      const TEAM_MEMBERS = ["هدى", "يوسف", "إيمان"];
+
+      const state = {
+        currentUser: null,
+        activeTab: "quotation",
+        records: [],
+        pendingMatch: null,
+        selectedReportDay: null,
+        monthDrill: {},
+        fivePmDismissedDate: null,
+        fiveQuotesNotified: {}
+      };
+
+      function getFirebaseUrl() {
+        if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.databaseURL) return null;
+        const cleanBase = String(FIREBASE_CONFIG.databaseURL).replace(/\/+$/, "");
+        const authParam = FIREBASE_CONFIG.apiKey
+          ? "?auth=" + encodeURIComponent(FIREBASE_CONFIG.apiKey)
+          : "";
+        return cleanBase + FIREBASE_NODE_PATH + authParam;
+      }
+
+      function hasFirebaseConfig() {
+        return Boolean(getFirebaseUrl());
+      }
+
+      function refreshStorageBadges() {
+        const isCloud = hasFirebaseConfig();
+        const text = isCloud
+          ? "وضع التخزين: سحابي عبر Firebase (" +
+            (FIREBASE_CONFIG.projectId || "hamdy-haroun") +
+            ") + محلي LocalStorage"
+          : "وضع التخزين: محلي على الجهاز (LocalStorage)";
+
+        const pill = document.getElementById("headerSyncPill");
+        if (pill) {
+          pill.textContent = text;
+          pill.className = "sync-pill" + (isCloud ? " live" : "");
+        }
+
+        const mgrNote = document.getElementById("mgrStorageNote");
+        if (mgrNote) {
+          mgrNote.textContent = isCloud
+            ? "مزامنة سحابية مفعّلة مع Firebase Realtime Database (" +
+              (FIREBASE_CONFIG.projectId || "hamdy-haroun") +
+              ") وحفظ تلقائي في LocalStorage."
+            : "التخزين الحالي محلي على المتصفح (LocalStorage) مع جاهزية الربط السحابي.";
+        }
+
+        const footer = document.getElementById("appFooter");
+        if (footer) {
+          footer.textContent = "شركة إخوة حمدي هارون لشيش الحصيرة • " + text;
+        }
+      }
+
+      /* =====================================================================
+         2. أدوات التاريخ والتنسيق والبيانات الأولية والمزامنة
+         ===================================================================== */
+      function todayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function previousDayISO(dateStr) {
+        const parts = String(dateStr || todayISO()).split("-");
+        if (parts.length !== 3) return todayISO();
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        dt.setDate(dt.getDate() - 1);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function monthKeyOf(dateStr) {
+        if (typeof dateStr === "string" && /^\d{4}-\d{2}/.test(dateStr)) {
+          return dateStr.slice(0, 7);
+        }
+        return todayISO().slice(0, 7);
+      }
+
+      function formatMonthLabel(mKey) {
+        const names = {
+          "01": "يناير",
+          "02": "فبراير",
+          "03": "مارس",
+          "04": "أبريل",
+          "05": "مايو",
+          "06": "يونيو",
+          "07": "يوليو",
+          "08": "أغسطس",
+          "09": "سبتمبر",
+          "10": "أكتوبر",
+          "11": "نوفمبر",
+          "12": "ديسمبر"
+        };
+        const parts = String(mKey || "").split("-");
+        if (parts.length !== 2) return mKey || "";
+        return (names[parts[1]] || parts[1]) + " " + parts[0];
+      }
+
+      function buildSeedRecords() {
+        const t = todayISO();
+        const y = previousDayISO(t);
+        const m = monthKeyOf(t);
+        return [
+          {
+            id: "q-demo-1",
+            type: "quotation",
+            clientName: "فيلا أ. محمود السعدني - التجمع",
+            openings: 12,
+            totalArea: 48.5,
+            date: t,
+            createdBy: "هدى",
+            isModified: false,
+            linkedQuotationId: null
+          },
+          {
+            id: "q-demo-2",
+            type: "quotation",
+            clientName: "شقة م. كريم منصور - زايد",
+            openings: 8,
+            totalArea: 28.0,
+            date: t,
+            createdBy: "هدى",
+            isModified: false,
+            linkedQuotationId: null
+          },
+          {
+            id: "q-demo-3",
+            type: "quotation",
+            clientName: "عمارة الحاج عادل شاكر - مدينة نصر",
+            openings: 6,
+            totalArea: 22.4,
+            date: t,
+            createdBy: "يوسف",
+            isModified: false,
+            linkedQuotationId: null
+          },
+          {
+            id: "q-demo-4",
+            type: "quotation",
+            clientName: "دوبلكس أ. سارة إبراهيم - المعادي",
+            openings: 10,
+            totalArea: 36.2,
+            date: y,
+            createdBy: "هدى",
+            isModified: false,
+            linkedQuotationId: null
+          },
+          {
+            id: "q-demo-5",
+            type: "quotation",
+            clientName: "مكتب م. طارق حسن - 6 أكتوبر",
+            openings: 5,
+            totalArea: 18.75,
+            date: m + "-04",
+            createdBy: "إيمان",
+            isModified: false,
+            linkedQuotationId: null
+          },
+          {
+            id: "p-demo-1",
+            type: "preparation",
+            clientName: "فيلا أ. محمود السعدني - التجمع",
+            openings: 12,
+            date: t,
+            preparedBy: "يوسف",
+            creditedTo: "هدى",
+            status: "تم التحضير",
+            linkedQuotationId: "q-demo-1"
+          },
+          {
+            id: "p-demo-2",
+            type: "preparation",
+            clientName: "عمارة الحاج عادل شاكر - مدينة نصر",
+            openings: 6,
+            date: t,
+            preparedBy: "إيمان",
+            creditedTo: "يوسف",
+            status: "تم التحضير",
+            linkedQuotationId: "q-demo-3"
+          },
+          {
+            id: "p-demo-3",
+            type: "preparation",
+            clientName: "دوبلكس أ. سارة إبراهيم - المعادي",
+            openings: 10,
+            date: y,
+            preparedBy: "هدى",
+            creditedTo: "هدى",
+            status: "تم التحضير",
+            linkedQuotationId: "q-demo-4"
+          },
+          {
+            id: "p-demo-4",
+            type: "preparation",
+            clientName: "شقة م. كريم منصور - زايد",
+            openings: 8,
+            date: t,
+            preparedBy: "إيمان",
+            creditedTo: "هدى",
+            status: "قيد الانتظار",
+            linkedQuotationId: "q-demo-2"
+          }
+        ];
+      }
+
+      function loadLocalRecords() {
+        try {
+          const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {}
+        const seed = buildSeedRecords();
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(seed));
+        } catch (e) {}
+        return seed;
+      }
+
+      function parseCloudPayload(payload) {
+        if (!payload) return null;
+        if (Array.isArray(payload)) {
+          return payload.filter(function (item) {
+            return item && typeof item === "object" && item.id;
+          });
+        }
+        if (typeof payload === "object") {
+          return Object.keys(payload)
+            .map(function (k) {
+              const v = payload[k];
+              return v && typeof v === "object" ? Object.assign({ id: v.id || k }, v) : null;
+            })
+            .filter(Boolean);
+        }
+        return null;
+      }
+
+      async function pushToFirebase(list) {
+        const url = getFirebaseUrl();
+        if (!url) return;
+        try {
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Array.isArray(list) ? list : [])
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+        } catch (err) {
+          showToast("تم الحفظ محلياً؛ تعذرت المزامنة السحابية مؤقتاً.", "warning");
+        }
+      }
+
+      function persistRecords(list) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          showToast("تعذر الحفظ المحلي في المتصفح.", "danger");
+        }
+        pushToFirebase(list);
+      }
+
+      async function pullFromFirebase() {
+        const url = getFirebaseUrl();
+        if (!url) return;
+        try {
+          const res = await fetch(url, { method: "GET", cache: "no-store" });
+          if (!res.ok) return;
+          const json = await res.json();
+          const cloudList = parseCloudPayload(json);
+          if (!Array.isArray(cloudList)) return;
+
+          if (cloudList.length === 0 && state.records.length > 0) {
+            await pushToFirebase(state.records);
+            return;
+          }
+
+          if (JSON.stringify(cloudList) !== JSON.stringify(state.records)) {
+            state.records = cloudList;
+            try {
+              localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cloudList));
+            } catch (e) {}
+            renderView();
+          }
+        } catch (err) {}
+      }
+
+      function initFirebaseSync() {
+        if (!hasFirebaseConfig()) return;
+        pullFromFirebase();
+
+        if (typeof window.EventSource === "function") {
+          try {
+            const sseUrl =
+              String(FIREBASE_CONFIG.databaseURL).replace(/\/+$/, "") +
+              FIREBASE_NODE_PATH +
+              (FIREBASE_CONFIG.apiKey
+                ? "?auth=" + encodeURIComponent(FIREBASE_CONFIG.apiKey)
+                : "");
+            const es = new EventSource(sseUrl, { withCredentials: false });
+            es.addEventListener("put", function () {
+              pullFromFirebase();
+            });
+            es.addEventListener("patch", function () {
+              pullFromFirebase();
+            });
+            es.onerror = function () {};
+          } catch (err) {}
+        }
+
+        setInterval(function () {
+          if (document.visibilityState === "visible") {
+            pullFromFirebase();
+          }
+        }, 8000);
+      }
+
+      function showToast(msg, kind) {
+        const stack = document.getElementById("toastStack");
+        if (!stack) return;
+
+        const box = document.createElement("div");
+        box.className = "toast-card " + (kind || "info");
+
+        const span = document.createElement("span");
+        span.textContent = msg;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "✕";
+        btn.style.color = "#FFFFFF";
+        btn.style.fontWeight = "800";
+        btn.addEventListener("click", function () {
+          box.remove();
+        });
+
+        box.appendChild(span);
+        box.appendChild(btn);
+        stack.appendChild(box);
+
+        setTimeout(function () {
+          if (box.parentNode) box.remove();
+        }, 4500);
+      }
+
+      /* =====================================================================
+         3. التنبيهات: الوصول إلى 5 مقايسات في اليوم + تنبيه الساعة 5 مساءً
+         ===================================================================== */
+      function checkFiveQuotesAlert(personName, dateStr) {
+        const d = dateStr || todayISO();
+        const count = state.records.filter(function (r) {
+          return r.type === "quotation" && r.createdBy === personName && r.date === d;
+        }).length;
+
+        const key = personName + "|" + d;
+        if (count >= 5 && !state.fiveQuotesNotified[key]) {
+          state.fiveQuotesNotified[key] = true;
+          showToast(
+            "تنبيه إنجاز: وصل " +
+              personName +
+              " إلى " +
+              count +
+              " مقايسات في يوم " +
+              d +
+              " (متابعة م. حمدي هارون، يوسف، وإيمان).",
+            "success"
+          );
+        }
+      }
+
+      function updateFivePmBanner() {
+        const banner = document.getElementById("fivePmAlertBanner");
+        const label = document.getElementById("fivePmAlertText");
+        if (!banner || !label) return;
+
+        const now = new Date();
+        const t = todayISO();
+        const afterFivePm = now.getHours() >= 17;
+        const anyToday = state.records.some(function (r) {
+          return r.date === t;
+        });
+
+        if (afterFivePm && !anyToday && state.fivePmDismissedDate !== t) {
+          label.textContent =
+            "تنبيه الساعة 5 مساءً (" +
+            t +
+            "): لم يتم تسجيل أي مقايسات أو تحضيرات لليوم حتى الآن — يُرجى مراجعة م. حمدي هارون، يوسف، وإيمان.";
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      /* =====================================================================
+         4. كشف التكرار وفروق المقاسات البسيطة (~10 سم)
+         ===================================================================== */
+      function cleanClientName(str) {
+        return (str || "")
+          .toLowerCase()
+          .replace(/[^\u0600-\u06ffa-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function detectDuplicateOrMinorDiff(clientName, openings, totalArea) {
+        const cNorm = cleanClientName(clientName);
+        const op = parseInt(openings, 10);
+        const ar = parseFloat(totalArea);
+        if (!cNorm || isNaN(op) || op < 1 || isNaN(ar) || ar <= 0) return null;
+
+        const quotes = state.records.filter(function (r) {
+          return r.type === "quotation";
+        });
+
+        for (let i = 0; i < quotes.length; i++) {
+          const q = quotes[i];
+          const qNorm = cleanClientName(q.clientName);
+          const sameClient =
+            qNorm === cNorm || qNorm.includes(cNorm) || cNorm.includes(qNorm);
+          const sameOpenings = Number(q.openings) === op;
+
+          if (sameClient && sameOpenings) {
+            const diffSqm = Math.abs(ar - Number(q.totalArea));
+            const approxCm = Math.max(5, Math.round(diffSqm * 100));
+            return {
+              existing: q,
+              diffSqm: diffSqm.toFixed(2),
+              approxCm: approxCm,
+              isAroundTenCm: approxCm <= 25
+            };
+          }
+        }
+        return null;
+      }
+
+      /* =====================================================================
+         5. العرض العام والشاشات (شاشة الأسماء تظهر دائماً أولاً عند الفتح)
+         ===================================================================== */
+      function renderView() {
+        const namesSec = document.getElementById("namesView");
+        const memberSec = document.getElementById("memberView");
+        const mgrSec = document.getElementById("managerView");
+        const btnChange = document.getElementById("btnChangeName");
+
+        updateFivePmBanner();
+
+        if (!state.currentUser) {
+          namesSec.classList.remove("hidden");
+          memberSec.classList.add("hidden");
+          mgrSec.classList.add("hidden");
+          btnChange.classList.add("hidden");
+          renderNamesCards();
+          return;
+        }
+
+        namesSec.classList.add("hidden");
+        btnChange.classList.remove("hidden");
+
+        if (state.currentUser.isManager) {
+          memberSec.classList.add("hidden");
+          mgrSec.classList.remove("hidden");
+          renderManagerDashboard();
+        } else {
+          mgrSec.classList.add("hidden");
+          memberSec.classList.remove("hidden");
+          renderMemberDashboard();
+        }
+      }
+
+      function renderNamesCards() {
+        const grid = document.getElementById("namesCardsGrid");
+        grid.innerHTML = "";
+
+        USERS.forEach(function (user) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "person-card" + (user.isManager ? " manager" : "");
+          card.addEventListener("click", function () {
+            state.currentUser = user;
+            state.activeTab = "quotation";
+            state.pendingMatch = null;
+            hideMatchDecisionBox();
+            showToast("تم الدخول بحساب: " + user.name, "info");
+            renderView();
+          });
+
+          const top = document.createElement("div");
+          top.className = "person-top";
+
+          const avatar = document.createElement("div");
+          avatar.className = "person-avatar";
+          avatar.textContent = user.isManager ? "م" : user.name.slice(0, 1);
+
+          const role = document.createElement("span");
+          role.className = "person-role";
+          role.textContent = user.role;
+
+          top.appendChild(avatar);
+          top.appendChild(role);
+
+          const body = document.createElement("div");
+          const h2 = document.createElement("h2");
+          h2.className = "person-name";
+          h2.textContent = user.name;
+
+          const p = document.createElement("p");
+          p.className = "person-sub";
+          p.textContent = user.desc;
+
+          body.appendChild(h2);
+          body.appendChild(p);
+
+          const cta = document.createElement("div");
+          cta.className = "person-cta";
+          cta.innerHTML = "<span>دخول الشاشة</span><span>←</span>";
+
+          card.appendChild(top);
+          card.appendChild(body);
+          card.appendChild(cta);
+          grid.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         6. شاشة الموظف: تسجيل المقايسة + التحضير + السجل
+         ===================================================================== */
+      function renderMemberDashboard() {
+        const user = state.currentUser;
+        const t = todayISO();
+        const curMonth = monthKeyOf(t);
+
+        document.getElementById("memberWelcomeTitle").textContent = "أهلاً بك يا " + user.name;
+        document.getElementById("memberWelcomeSub").textContent =
+          "اليوم: " + t + " • الشهر: " + formatMonthLabel(curMonth);
+
+        const myQuotes = state.records.filter(function (r) {
+          return r.type === "quotation" && r.createdBy === user.name;
+        });
+
+        const myDonePreps = state.records.filter(function (r) {
+          return (
+            r.type === "preparation" &&
+            r.status === "تم التحضير" &&
+            (r.creditedTo === user.name || r.preparedBy === user.name)
+          );
+        });
+
+        document.getElementById("mQuotesToday").textContent = String(
+          myQuotes.filter(function (r) {
+            return r.date === t;
+          }).length
+        );
+        document.getElementById("mQuotesMonth").textContent = String(
+          myQuotes.filter(function (r) {
+            return monthKeyOf(r.date) === curMonth;
+          }).length
+        );
+        document.getElementById("mPrepToday").textContent = String(
+          myDonePreps.filter(function (r) {
+            return r.date === t;
+          }).length
+        );
+        document.getElementById("mPrepMonth").textContent = String(
+          myDonePreps.filter(function (r) {
+            return monthKeyOf(r.date) === curMonth;
+          }).length
+        );
+
+        const tabQ = document.getElementById("tabQuoteBtn");
+        const tabP = document.getElementById("tabPrepBtn");
+        const formQ = document.getElementById("quoteForm");
+        const formP = document.getElementById("prepForm");
+
+        if (state.activeTab === "quotation") {
+          tabQ.className = "tab-pill active-copper";
+          tabP.className = "tab-pill";
+          formQ.classList.remove("hidden");
+          formP.classList.add("hidden");
+          if (!document.getElementById("quoteDateInput").value) {
+            document.getElementById("quoteDateInput").value = t;
+          }
+        } else {
+          tabQ.className = "tab-pill";
+          tabP.className = "tab-pill active-pine";
+          formQ.classList.add("hidden");
+          formP.classList.remove("hidden");
+          if (!document.getElementById("prepDateInput").value) {
+            document.getElementById("prepDateInput").value = t;
+          }
+          refreshPrepQuoteOptions();
+        }
+
+        renderMemberEntries();
+      }
+
+      function refreshPrepQuoteOptions() {
+        const sel = document.getElementById("prepLinkedQuoteSelect");
+        const dl = document.getElementById("quotesClientDatalist");
+        const quotes = state.records.filter(function (r) {
+          return r.type === "quotation";
+        });
+
+        sel.innerHTML = '<option value="">— ربط تلقائي حسب العميل أو تحضير مستقل —</option>';
+        dl.innerHTML = "";
+
+        quotes.forEach(function (q) {
+          const opt = document.createElement("option");
+          opt.value = q.id;
+          opt.textContent = q.clientName + " (" + q.openings + " فتحة — مقايسة: " + q.createdBy + ")";
+          sel.appendChild(opt);
+
+          const dlOpt = document.createElement("option");
+          dlOpt.value = q.clientName;
+          dl.appendChild(dlOpt);
+        });
+      }
+
+      function hideMatchDecisionBox() {
+        const box = document.getElementById("matchDecisionBox");
+        if (box) box.classList.add("hidden");
+        state.pendingMatch = null;
+      }
+
+      function showMatchDecisionBox(matchRes, payload) {
+        const box = document.getElementById("matchDecisionBox");
+        const title = document.getElementById("matchDecisionTitle");
+        const desc = document.getElementById("matchDecisionDesc");
+
+        state.pendingMatch = { matchRes: matchRes, payload: payload };
+
+        title.textContent =
+          "تنبيه: " +
+          matchRes.existing.createdBy +
+          " قام بعمل مقايسة لنفس العميل ونفس عدد الفتحات (" +
+          matchRes.existing.openings +
+          " فتحة)";
+
+        desc.textContent =
+          "المساحة السابقة: " +
+          Number(matchRes.existing.totalArea).toFixed(2) +
+          " م²، والمساحة الجديدة: " +
+          Number(payload.totalArea).toFixed(2) +
+          " م² (فرق حوالي " +
+          matchRes.approxCm +
+          " سم / " +
+          matchRes.diffSqm +
+          " م²). اختر تسجيلها (معدلة) أم (أصلية):";
+
+        box.classList.remove("hidden");
+      }
+
+      function insertQuotation(payload, isModified) {
+        const owner = state.currentUser.name;
+        const rec = {
+          id: "q-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          type: "quotation",
+          clientName: payload.clientName,
+          openings: payload.openings,
+          totalArea: payload.totalArea,
+          date: payload.date,
+          createdBy: owner,
+          isModified: Boolean(isModified),
+          linkedQuotationId: payload.linkedQuotationId || null
+        };
+
+        state.records.unshift(rec);
+        persistRecords(state.records);
+        hideMatchDecisionBox();
+
+        document.getElementById("quoteClientInput").value = "";
+        document.getElementById("quoteOpeningsInput").value = "";
+        document.getElementById("quoteAreaInput").value = "";
+
+        showToast(
+          isModified ? "تم تسجيل المقايسة كـ (معدلة)." : "تم تسجيل المقايسة كـ (أصلية).",
+          "success"
+        );
+        checkFiveQuotesAlert(owner, payload.date);
+        renderMemberDashboard();
+      }
+
+      function renderMemberEntries() {
+        const user = state.currentUser;
+        const container = document.getElementById("memberEntriesList");
+        const countEl = document.getElementById("memberEntriesCount");
+
+        const items = state.records.filter(function (r) {
+          return (
+            (r.type === "quotation" && r.createdBy === user.name) ||
+            (r.type === "preparation" && (r.preparedBy === user.name || r.creditedTo === user.name))
+          );
+        });
+
+        countEl.textContent = "عدد السجلات: " + items.length;
+        container.innerHTML = "";
+
+        if (items.length === 0) {
+          const p = document.createElement("p");
+          p.style.color = "var(--text-muted)";
+          p.style.fontSize = "13.5px";
+          p.textContent = "لا توجد سجلات بعد.";
+          container.appendChild(p);
+          return;
+        }
+
+        items.forEach(function (rec) {
+          const row = document.createElement("div");
+          row.className = "entry-row";
+
+          const info = document.createElement("div");
+          const badges = document.createElement("div");
+          badges.className = "badges-line";
+
+          const typeTag = document.createElement("span");
+          typeTag.className = "tag " + (rec.type === "quotation" ? "tag-quote" : "tag-prep");
+          typeTag.textContent = rec.type === "quotation" ? "مقايسة" : "تحضير";
+          badges.appendChild(typeTag);
+
+          if (rec.type === "quotation") {
+            const modTag = document.createElement("span");
+            modTag.className = "tag " + (rec.isModified ? "tag-modified" : "tag-original");
+            modTag.textContent = rec.isModified ? "معدلة" : "أصلية";
+            badges.appendChild(modTag);
+          } else {
+            const stTag = document.createElement("span");
+            const done = rec.status === "تم التحضير";
+            stTag.className = "tag " + (done ? "tag-done" : "tag-pending");
+            stTag.textContent = done ? "تم التحضير" : "قيد الانتظار";
+            badges.appendChild(stTag);
+          }
+
+          const title = document.createElement("div");
+          title.className = "entry-title";
+          title.textContent = rec.clientName;
+
+          const meta = document.createElement("div");
+          meta.className = "entry-meta";
+          if (rec.type === "quotation") {
+            meta.textContent =
+              "الفتحات: " +
+              rec.openings +
+              " • المساحة الكلية: " +
+              Number(rec.totalArea).toFixed(2) +
+              " م² • التاريخ: " +
+              rec.date +
+              " • بواسطة: " +
+              rec.createdBy;
+          } else {
+            meta.textContent =
+              "الفتحات: " +
+              rec.openings +
+              " • التاريخ: " +
+              rec.date +
+              " • محضّر بواسطة: " +
+              rec.preparedBy +
+              " • صاحب المقايسة الأصلية: " +
+              rec.creditedTo;
+          }
+
+          info.appendChild(badges);
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.className = "entry-actions";
+
+          if (rec.type === "preparation") {
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "mini-btn pine";
+            toggleBtn.textContent = rec.status === "تم التحضير" ? "قيد الانتظار" : "تم التحضير";
+            toggleBtn.addEventListener("click", function () {
+              rec.status = rec.status === "تم التحضير" ? "قيد الانتظار" : "تم التحضير";
+              persistRecords(state.records);
+              showToast("تم تحديث حالة التنفيذ.", "info");
+              renderMemberDashboard();
+            });
+            actions.appendChild(toggleBtn);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mini-btn danger";
+          delBtn.textContent = "حذف";
+          delBtn.addEventListener("click", function () {
+            state.records = state.records.filter(function (x) {
+              return x.id !== rec.id;
+            });
+            persistRecords(state.records);
+            showToast("تم حذف السجل.", "info");
+            renderMemberDashboard();
+          });
+          actions.appendChild(delBtn);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          container.appendChild(row);
+        });
+      }
+
+      /* =====================================================================
+         7. لوحة المدير: التقرير اليومي، النسب والمقارنات، والتقرير الشهري
+         ===================================================================== */
+      function computePersonDayStats(personName, dayStr, allQuotes, donePreps) {
+        const dayQuotes = allQuotes.filter(function (q) {
+          return q.createdBy === personName && q.date === dayStr;
+        });
+        const quotesCount = dayQuotes.length;
+        const quotesOpenings = dayQuotes.reduce(function (s, q) {
+          return s + (parseInt(q.openings, 10) || 0);
+        }, 0);
+
+        const dayDone = donePreps.filter(function (p) {
+          return p.creditedTo === personName && p.date === dayStr;
+        });
+        const doneCount = dayDone.length;
+        const doneOpenings = dayDone.reduce(function (s, p) {
+          return s + (parseInt(p.openings, 10) || 0);
+        }, 0);
+
+        const pct = quotesCount > 0 ? Math.round((doneCount / quotesCount) * 100) : 0;
+
+        return {
+          quotesCount: quotesCount,
+          quotesOpenings: quotesOpenings,
+          doneCount: doneCount,
+          doneOpenings: doneOpenings,
+          pct: pct
+        };
+      }
+
+      function renderManagerDashboard() {
+        const t = todayISO();
+        if (!state.selectedReportDay) {
+          state.selectedReportDay = t;
+        }
+        const dayPicker = document.getElementById("reportDayPicker");
+        dayPicker.value = state.selectedReportDay;
+
+        const targetDay = state.selectedReportDay;
+        const prevDay = previousDayISO(targetDay);
+        const curMonth = monthKeyOf(targetDay);
+
+        const allQuotes = state.records.filter(function (r) {
+          return r.type === "quotation";
+        });
+        const allPreps = state.records.filter(function (r) {
+          return r.type === "preparation";
+        });
+        const donePreps = allPreps.filter(function (r) {
+          return r.status === "تم التحضير";
+        });
+        const pendingPreps = allPreps.filter(function (r) {
+          return r.status !== "تم التحضير";
+        });
+
+        const totalArea = allQuotes.reduce(function (s, q) {
+          return s + (parseFloat(q.totalArea) || 0);
+        }, 0);
+
+        const dayQuotesList = allQuotes.filter(function (q) {
+          return q.date === targetDay;
+        });
+        const dayOpeningsSum = dayQuotesList.reduce(function (s, q) {
+          return s + (parseInt(q.openings, 10) || 0);
+        }, 0);
+
+        const monthRecs = state.records.filter(function (r) {
+          return monthKeyOf(r.date) === curMonth;
+        });
+
+        document.getElementById("kpiAllQuotes").textContent = String(allQuotes.length);
+        document.getElementById("kpiAllQuotesSub").textContent =
+          "إجمالي المساحة: " + totalArea.toFixed(2) + " م²";
+
+        document.getElementById("kpiDoneTotal").textContent = String(donePreps.length);
+        document.getElementById("kpiDoneTotalSub").textContent =
+          "قيد الانتظار: " + pendingPreps.length;
+
+        document.getElementById("kpiDayQuotes").textContent = String(dayQuotesList.length);
+        document.getElementById("kpiDayQuotesSub").textContent =
+          "فتحات اليوم: " + dayOpeningsSum + " • " + targetDay;
+
+        document.getElementById("kpiMonthTotal").textContent = String(monthRecs.length);
+        document.getElementById("kpiMonthTotalSub").textContent =
+          "الشهر: " + formatMonthLabel(curMonth);
+
+        renderDailyPersonsReport(targetDay, prevDay, allQuotes, donePreps);
+        populateManagerMonthFilter();
+        renderManagerTable();
+        renderMonthlyBottomReport(allQuotes, donePreps, pendingPreps);
+      }
+
+      function renderDailyPersonsReport(targetDay, prevDay, allQuotes, donePreps) {
+        const grid = document.getElementById("dailyPersonsGrid");
+        grid.innerHTML = "";
+
+        TEAM_MEMBERS.forEach(function (name, idx) {
+          const todayStats = computePersonDayStats(name, targetDay, allQuotes, donePreps);
+          const yesterdayStats = computePersonDayStats(name, prevDay, allQuotes, donePreps);
+
+          let trendText = "ثابتة عن أمس";
+          let trendClass = "trend-flat";
+
+          if (todayStats.pct > yesterdayStats.pct) {
+            trendText = "زادت عن أمس (" + todayStats.pct + "% مقابل " + yesterdayStats.pct + "%)";
+            trendClass = "trend-up";
+          } else if (todayStats.pct < yesterdayStats.pct) {
+            trendText = "قلت عن أمس (" + todayStats.pct + "% مقابل " + yesterdayStats.pct + "%)";
+            trendClass = "trend-down";
+          } else {
+            trendText = "نفس نسبة أمس (" + todayStats.pct + "%)";
+          }
+
+          const card = document.createElement("div");
+          card.className = "daily-person-card" + (idx % 2 === 1 ? " pine-top" : "");
+
+          const head = document.createElement("div");
+          head.className = "daily-person-head";
+
+          const nm = document.createElement("strong");
+          nm.style.fontSize = "17px";
+          nm.textContent = name;
+
+          const trBadge = document.createElement("span");
+          trBadge.className = "trend-badge " + trendClass;
+          trBadge.textContent = trendText;
+
+          head.appendChild(nm);
+          head.appendChild(trBadge);
+          card.appendChild(head);
+
+          const lines = [
+            {
+              label: "المقايسات المعمولة اليوم",
+              val: todayStats.quotesCount + " مقايسة (" + todayStats.quotesOpenings + " فتحة)",
+              cls: "stat-bold-copper"
+            },
+            {
+              label: "اللي اتنفذ اليوم",
+              val: todayStats.doneCount + " مقايسة (" + todayStats.doneOpenings + " فتحة)",
+              cls: "stat-bold-pine"
+            },
+            {
+              label: "نسبة التنفيذ اليومية",
+              val: todayStats.pct + "%",
+              cls: ""
+            },
+            {
+              label: "مقارنة اليوم السابق (" + prevDay + ")",
+              val: trendText,
+              cls: ""
+            }
+          ];
+
+          lines.forEach(function (ln) {
+            const div = document.createElement("div");
+            div.className = "stat-line";
+            const s1 = document.createElement("span");
+            s1.textContent = ln.label;
+            const s2 = document.createElement("strong");
+            s2.className = ln.cls;
+            s2.textContent = ln.val;
+            div.appendChild(s1);
+            div.appendChild(s2);
+            card.appendChild(div);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function getAllSortedMonths() {
+        const set = new Set();
+        state.records.forEach(function (r) {
+          set.add(monthKeyOf(r.date));
+        });
+        return Array.from(set).sort().reverse();
+      }
+
+      function populateManagerMonthFilter() {
+        const sel = document.getElementById("mgrFilterMonth");
+        const prev = sel.value;
+        const months = getAllSortedMonths();
+
+        sel.innerHTML = '<option value="ALL">كل الشهور</option>';
+        months.forEach(function (m) {
+          const opt = document.createElement("option");
+          opt.value = m;
+          opt.textContent = formatMonthLabel(m);
+          sel.appendChild(opt);
+        });
+
+        if (months.indexOf(prev) !== -1) {
+          sel.value = prev;
+        }
+      }
+
+      function renderManagerTable() {
+        const tbody = document.getElementById("mgrFullTableBody");
+        const pFilter = document.getElementById("mgrFilterPerson").value;
+        const tFilter = document.getElementById("mgrFilterType").value;
+        const mFilter = document.getElementById("mgrFilterMonth").value;
+
+        const rows = state.records.filter(function (rec) {
+          if (tFilter !== "ALL" && rec.type !== tFilter) return false;
+          if (mFilter !== "ALL" && monthKeyOf(rec.date) !== mFilter) return false;
+          if (pFilter !== "ALL") {
+            const ok =
+              rec.createdBy === pFilter ||
+              rec.preparedBy === pFilter ||
+              rec.creditedTo === pFilter;
+            if (!ok) return false;
+          }
+          return true;
+        });
+
+        tbody.innerHTML = "";
+
+        if (rows.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 8;
+          td.style.textAlign = "center";
+          td.style.color = "var(--text-muted)";
+          td.style.padding = "18px";
+          td.textContent = "لا توجد سجلات مطابقة للفلاتر.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach(function (rec) {
+          const tr = document.createElement("tr");
+
+          const tdType = document.createElement("td");
+          const b1 = document.createElement("span");
+          b1.className = "tag " + (rec.type === "quotation" ? "tag-quote" : "tag-prep");
+          b1.textContent = rec.type === "quotation" ? "مقايسة" : "تحضير";
+          tdType.appendChild(b1);
+
+          const tdClient = document.createElement("td");
+          tdClient.style.fontWeight = "800";
+          tdClient.textContent = rec.clientName;
+
+          const tdOpenings = document.createElement("td");
+          tdOpenings.textContent = String(rec.openings);
+
+          const tdArea = document.createElement("td");
+          tdArea.style.fontWeight = "700";
+          tdArea.textContent =
+            rec.type === "quotation" ? Number(rec.totalArea).toFixed(2) + " م²" : "—";
+
+          const tdDate = document.createElement("td");
+          tdDate.textContent = rec.date;
+
+          const tdPerson = document.createElement("td");
+          tdPerson.textContent =
+            rec.type === "quotation"
+              ? rec.createdBy
+              : rec.preparedBy + " (أصل: " + rec.creditedTo + ")";
+
+          const tdStatus = document.createElement("td");
+          const b2 = document.createElement("span");
+          if (rec.type === "quotation") {
+            b2.className = "tag " + (rec.isModified ? "tag-modified" : "tag-original");
+            b2.textContent = rec.isModified ? "معدلة" : "أصلية";
+          } else {
+            const done = rec.status === "تم التحضير";
+            b2.className = "tag " + (done ? "tag-done" : "tag-pending");
+            b2.textContent = done ? "تم التحضير" : "قيد الانتظار";
+          }
+          tdStatus.appendChild(b2);
+
+          const tdAct = document.createElement("td");
+          const wrap = document.createElement("div");
+          wrap.style.display = "flex";
+          wrap.style.gap = "6px";
+
+          if (rec.type === "preparation") {
+            const stBtn = document.createElement("button");
+            stBtn.type = "button";
+            stBtn.className = "mini-btn pine";
+            stBtn.textContent = rec.status === "تم التحضير" ? "انتظار" : "تم التحضير";
+            stBtn.addEventListener("click", function () {
+              rec.status = rec.status === "تم التحضير" ? "قيد الانتظار" : "تم التحضير";
+              persistRecords(state.records);
+              renderManagerDashboard();
+            });
+            wrap.appendChild(stBtn);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mini-btn danger";
+          delBtn.textContent = "حذف";
+          delBtn.addEventListener("click", function () {
+            state.records = state.records.filter(function (x) {
+              return x.id !== rec.id;
+            });
+            persistRecords(state.records);
+            showToast("تم حذف السجل.", "info");
+            renderManagerDashboard();
+          });
+          wrap.appendChild(delBtn);
+          tdAct.appendChild(wrap);
+
+          tr.appendChild(tdType);
+          tr.appendChild(tdClient);
+          tr.appendChild(tdOpenings);
+          tr.appendChild(tdArea);
+          tr.appendChild(tdDate);
+          tr.appendChild(tdPerson);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderMonthlyBottomReport(allQuotes, donePreps, pendingPreps) {
+        const banner = document.getElementById("monthlyTeamBanner");
+        const container = document.getElementById("monthlyBlocksContainer");
+
+        const curM = monthKeyOf(state.selectedReportDay || todayISO());
+        const mQuotes = allQuotes.filter(function (q) {
+          return monthKeyOf(q.date) === curM;
+        });
+        const mDone = donePreps.filter(function (p) {
+          return monthKeyOf(p.date) === curM;
+        });
+        const mOpenings = mQuotes.reduce(function (s, q) {
+          return s + (parseInt(q.openings, 10) || 0);
+        }, 0);
+        const mTeamPct =
+          mQuotes.length > 0 ? Math.round((mDone.length / mQuotes.length) * 100) : 0;
+
+        banner.innerHTML = "";
+        const teamStats = [
+          { label: "إجمالي مقايسات الفريق (" + formatMonthLabel(curM) + ")", val: mQuotes.length + " مقايسة" },
+          { label: "إجمالي المنفّذ للفريق في الشهر", val: mDone.length + " منفّذة" },
+          { label: "إجمالي الفتحات المعمولة شهرياً", val: mOpenings + " فتحة" },
+          { label: "نسبة إنجاز الفريق الشهرية", val: mTeamPct + "%" }
+        ];
+
+        teamStats.forEach(function (st) {
+          const box = document.createElement("div");
+          box.style.background = "#FFFFFF";
+          box.style.border = "1px solid #C6E5D6";
+          box.style.borderRadius = "10px";
+          box.style.padding = "10px 12px";
+
+          const l = document.createElement("div");
+          l.style.fontSize = "11.5px";
+          l.style.fontWeight = "700";
+          l.style.color = "var(--text-muted)";
+          l.textContent = st.label;
+
+          const v = document.createElement("div");
+          v.style.fontSize = "18px";
+          v.style.fontWeight = "800";
+          v.style.color = "var(--pine-dark)";
+          v.style.marginTop = "2px";
+          v.textContent = st.val;
+
+          box.appendChild(l);
+          box.appendChild(v);
+          banner.appendChild(box);
+        });
+
+        container.innerHTML = "";
+        const months = getAllSortedMonths();
+
+        months.forEach(function (mKey) {
+          const monthAll = state.records.filter(function (r) {
+            return monthKeyOf(r.date) === mKey;
+          });
+          const monthQuotes = monthAll.filter(function (r) {
+            return r.type === "quotation";
+          });
+          const monthDone = monthAll.filter(function (r) {
+            return r.type === "preparation" && r.status === "تم التحضير";
+          });
+          const monthPending = monthAll.filter(function (r) {
+            return r.type === "preparation" && r.status !== "تم التحضير";
+          });
+
+          const block = document.createElement("div");
+          block.className = "month-block";
+
+          const top = document.createElement("div");
+          top.className = "month-top-row";
+
+          const mTitle = document.createElement("div");
+          mTitle.innerHTML =
+            "<strong style='font-size:16px;'>" +
+            formatMonthLabel(mKey) +
+            "</strong> <span style='font-size:12.5px;color:var(--text-muted);'>— إجمالي المقايسات: " +
+            monthQuotes.length +
+            " | إجمالي المنفّذ: " +
+            monthDone.length +
+            "</span>";
+
+          const drillGroup = document.createElement("div");
+          drillGroup.style.display = "flex";
+          drillGroup.style.flexWrap = "wrap";
+          drillGroup.style.gap = "8px";
+
+          const activeDrill = state.monthDrill[mKey] || null;
+
+          const bDone = document.createElement("button");
+          bDone.type = "button";
+          bDone.className = "drill-btn" + (activeDrill === "done" ? " active" : "");
+          bDone.textContent = "تم التحضير (" + monthDone.length + ")";
+          bDone.addEventListener("click", function () {
+            state.monthDrill[mKey] = activeDrill === "done" ? null : "done";
+            renderMonthlyBottomReport(allQuotes, donePreps, pendingPreps);
+          });
+
+          const bPend = document.createElement("button");
+          bPend.type = "button";
+          bPend.className = "drill-btn" + (activeDrill === "pending" ? " active" : "");
+          bPend.textContent = "قيد الانتظار (" + monthPending.length + ")";
+          bPend.addEventListener("click", function () {
+            state.monthDrill[mKey] = activeDrill === "pending" ? null : "pending";
+            renderMonthlyBottomReport(allQuotes, donePreps, pendingPreps);
+          });
+
+          const bClients = document.createElement("button");
+          bClients.type = "button";
+          bClients.className = "drill-btn" + (activeDrill === "clients" ? " active" : "");
+          bClients.textContent = "قائمة العملاء (" + monthAll.length + ")";
+          bClients.addEventListener("click", function () {
+            state.monthDrill[mKey] = activeDrill === "clients" ? null : "clients";
+            renderMonthlyBottomReport(allQuotes, donePreps, pendingPreps);
+          });
+
+          drillGroup.appendChild(bDone);
+          drillGroup.appendChild(bPend);
+          drillGroup.appendChild(bClients);
+
+          top.appendChild(mTitle);
+          top.appendChild(drillGroup);
+          block.appendChild(top);
+
+          const membersGrid = document.createElement("div");
+          membersGrid.className = "month-members-grid";
+
+          TEAM_MEMBERS.forEach(function (personName) {
+            const pMade = monthQuotes.filter(function (q) {
+              return q.createdBy === personName;
+            }).length;
+            const pExec = monthDone.filter(function (p) {
+              return p.creditedTo === personName;
+            }).length;
+            const pRate = pMade > 0 ? Math.round((pExec / pMade) * 100) : 0;
+
+            const mBox = document.createElement("div");
+            mBox.className = "month-member-box";
+            mBox.innerHTML =
+              "<div style='font-weight:800;font-size:14px;margin-bottom:4px;'>" +
+              personName +
+              "</div>" +
+              "<div>عمل كام مقايسة: <strong class='stat-bold-copper'>" +
+              pMade +
+              "</strong></div>" +
+              "<div>نفّذ منها كام: <strong class='stat-bold-pine'>" +
+              pExec +
+              "</strong></div>" +
+              "<div>نسبة التنفيذ الشهرية: <strong>" +
+              pRate +
+              "%</strong></div>";
+
+            membersGrid.appendChild(mBox);
+          });
+
+          block.appendChild(membersGrid);
+
+          if (activeDrill) {
+            let list = monthAll;
+            if (activeDrill === "done") list = monthDone;
+            if (activeDrill === "pending") list = monthPending;
+
+            const cGrid = document.createElement("div");
+            cGrid.className = "clients-drill-grid";
+
+            if (list.length === 0) {
+              const empty = document.createElement("div");
+              empty.style.fontSize = "12.5px";
+              empty.style.color = "var(--text-muted)";
+              empty.textContent = "لا توجد سجلات في هذا التصنيف لهذا الشهر.";
+              cGrid.appendChild(empty);
+            } else {
+              list.forEach(function (item) {
+                const cCard = document.createElement("div");
+                cCard.className = "client-mini-card";
+                cCard.innerHTML =
+                  "<div style='font-weight:800;'>" +
+                  item.clientName +
+                  "</div>" +
+                  "<div style='color:var(--text-muted);'>" +
+                  (item.type === "quotation"
+                    ? "مقايسة • " + Number(item.totalArea).toFixed(2) + " م²"
+                    : "تحضير • " + (item.status || "قيد الانتظار")) +
+                  " • " +
+                  item.openings +
+                  " فتحة • " +
+                  (item.createdBy || item.preparedBy) +
+                  "</div>";
+                cGrid.appendChild(cCard);
+              });
+            }
+
+            block.appendChild(cGrid);
+          }
+
+          container.appendChild(block);
+        });
+      }
+
+      function exportCsvFile() {
+        const headers = [
+          "النوع",
+          "اسم العميل",
+          "عدد الفتحات",
+          "المساحة الكلية (م2)",
+          "التاريخ",
+          "المسؤول",
+          "صاحب المقايسة الأصلية",
+          "الحالة / التصنيف"
+        ];
+
+        const rows = state.records.map(function (r) {
+          const isQ = r.type === "quotation";
+          return [
+            isQ ? "مقايسة" : "تحضير",
+            r.clientName || "",
+            r.openings || 0,
+            isQ ? Number(r.totalArea || 0).toFixed(2) : "",
+            r.date || "",
+            isQ ? r.createdBy || "" : r.preparedBy || "",
+            isQ ? r.createdBy || "" : r.creditedTo || "",
+            isQ ? (r.isModified ? "معدلة" : "أصلية") : r.status || "قيد الانتظار"
+          ];
+        });
+
+        const esc = function (v) {
+          return '"' + String(v).replace(/"/g, '""') + '"';
+        };
+
+        const csvContent =
+          "\uFEFF" +
+          [headers.map(esc).join(",")]
+            .concat(
+              rows.map(function (row) {
+                return row.map(esc).join(",");
+              })
+            )
+            .join("\r\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "hamdy-haroun-shutters-" + (state.selectedReportDay || todayISO()) + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("تم تصدير ملف Excel (.csv) بنجاح.", "success");
+      }
+
+      function renderDailyCanvasImage() {
+        const canvas = document.getElementById("dailyReportCanvas");
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const ctx = canvas.getContext("2d");
+
+        const day = state.selectedReportDay || todayISO();
+        const prev = previousDayISO(day);
+        const curM = monthKeyOf(day);
+
+        const allQuotes = state.records.filter(function (r) {
+          return r.type === "quotation";
+        });
+        const donePreps = state.records.filter(function (r) {
+          return r.type === "preparation" && r.status === "تم التحضير";
+        });
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#FFFDF9";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#1A2128";
+        ctx.fillRect(0, 0, canvas.width, 86);
+
+        ctx.fillStyle = "#B85D3B";
+        ctx.fillRect(0, 86, canvas.width, 6);
+
+        ctx.direction = "rtl";
+        ctx.textAlign = "right";
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 22px Cairo, Tahoma, sans-serif";
+        ctx.fillText("شركة إخوة حمدي هارون لشيش الحصيرة — التقرير اليومي", canvas.width - 26, 38);
+
+        ctx.fillStyle = "#CBD5E1";
+        ctx.font = "bold 13.5px Cairo, Tahoma, sans-serif";
+        ctx.fillText(
+          "اليوم: " + day + " • الشهر: " + formatMonthLabel(curM) + " • المدير: م. حمدي هارون",
+          canvas.width - 26,
+          66
+        );
+
+        TEAM_MEMBERS.forEach(function (name, i) {
+          const st = computePersonDayStats(name, day, allQuotes, donePreps);
+          const pr = computePersonDayStats(name, prev, allQuotes, donePreps);
+          const diffLabel =
+            st.pct > pr.pct ? "زادت عن أمس" : st.pct < pr.pct ? "قلت عن أمس" : "ثابتة عن أمس";
+
+          const yPos = 126 + i * 96;
+          ctx.fillStyle = "#EDE6DA";
+          ctx.fillRect(26, yPos - 14, canvas.width - 52, 82);
+
+          ctx.fillStyle = i % 2 === 0 ? "#B85D3B" : "#1F5E4B";
+          ctx.fillRect(canvas.width - 34, yPos - 14, 8, 82);
+
+          ctx.fillStyle = "#1A2128";
+          ctx.font = "bold 17px Cairo, Tahoma, sans-serif";
+          ctx.fillText(name + " — نسبة التنفيذ: " + st.pct + "% (" + diffLabel + ")", canvas.width - 48, yPos + 12);
+
+          ctx.fillStyle = "#4F5963";
+          ctx.font = "bold 13.5px Cairo, Tahoma, sans-serif";
+          ctx.fillText(
+            "مقايسات اليوم: " +
+              st.quotesCount +
+              " (" +
+              st.quotesOpenings +
+              " فتحة)  |  المنفّذ اليوم: " +
+              st.doneCount +
+              " (" +
+              st.doneOpenings +
+              " فتحة)",
+            canvas.width - 48,
+            yPos + 44
+          );
+        });
+
+        ctx.fillStyle = "#4F5963";
+        ctx.font = "bold 13px Cairo, Tahoma, sans-serif";
+        ctx.fillText(
+          "إجمالي المقايسات المسجلة: " + allQuotes.length + " • إجمالي التحضيرات المنفّذة: " + donePreps.length,
+          canvas.width - 26,
+          canvas.height - 18
+        );
+      }
+
+      /* =====================================================================
+         8. ربط الأحداث والنوافذ المنبثقة
+         ===================================================================== */
+      function bindEvents() {
+        document.getElementById("btnDismissFivePm").addEventListener("click", function () {
+          state.fivePmDismissedDate = todayISO();
+          updateFivePmBanner();
+        });
+
+        document.getElementById("btnChangeName").addEventListener("click", function () {
+          state.currentUser = null;
+          state.pendingMatch = null;
+          hideMatchDecisionBox();
+          renderView();
+        });
+
+        document.getElementById("tabQuoteBtn").addEventListener("click", function () {
+          state.activeTab = "quotation";
+          hideMatchDecisionBox();
+          renderMemberDashboard();
+        });
+
+        document.getElementById("tabPrepBtn").addEventListener("click", function () {
+          state.activeTab = "preparation";
+          hideMatchDecisionBox();
+          renderMemberDashboard();
+        });
+
+        ["quoteClientInput", "quoteOpeningsInput", "quoteAreaInput"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", function () {
+            if (state.pendingMatch) hideMatchDecisionBox();
+          });
+        });
+
+        document.getElementById("quoteForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const clientName = document.getElementById("quoteClientInput").value.trim();
+          const openings = parseInt(document.getElementById("quoteOpeningsInput").value, 10);
+          const totalArea = parseFloat(document.getElementById("quoteAreaInput").value);
+          const date = document.getElementById("quoteDateInput").value || todayISO();
+
+          if (!clientName) {
+            showToast("يرجى إدخال اسم العميل.", "warning");
+            return;
+          }
+          if (isNaN(openings) || openings < 1) {
+            showToast("يرجى إدخال عدد فتحات صحيح.", "warning");
+            return;
+          }
+          if (isNaN(totalArea) || totalArea <= 0) {
+            showToast("يرجى إدخال المساحة الكلية بشكل صحيح.", "warning");
+            return;
+          }
+
+          const payload = {
+            clientName: clientName,
+            openings: openings,
+            totalArea: Number(totalArea.toFixed(2)),
+            date: date,
+            linkedQuotationId: null
+          };
+
+          const matchRes = detectDuplicateOrMinorDiff(clientName, openings, totalArea);
+          if (matchRes) {
+            showMatchDecisionBox(matchRes, payload);
+            return;
+          }
+
+          insertQuotation(payload, false);
+        });
+
+        document.getElementById("btnPickModified").addEventListener("click", function () {
+          if (!state.pendingMatch) return;
+          const p = Object.assign({}, state.pendingMatch.payload, {
+            linkedQuotationId: state.pendingMatch.matchRes.existing.id
+          });
+          insertQuotation(p, true);
+        });
+
+        document.getElementById("btnPickOriginal").addEventListener("click", function () {
+          if (!state.pendingMatch) return;
+          insertQuotation(Object.assign({}, state.pendingMatch.payload), false);
+        });
+
+        document.getElementById("btnCancelDecision").addEventListener("click", function () {
+          hideMatchDecisionBox();
+        });
+
+        document.getElementById("prepLinkedQuoteSelect").addEventListener("change", function (e) {
+          const val = e.target.value;
+          if (!val) return;
+          const found = state.records.find(function (r) {
+            return r.id === val && r.type === "quotation";
+          });
+          if (found) {
+            document.getElementById("prepClientInput").value = found.clientName;
+            document.getElementById("prepOpeningsInput").value = String(found.openings);
+          }
+        });
+
+        document.getElementById("prepForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const clientName = document.getElementById("prepClientInput").value.trim();
+          const openings = parseInt(document.getElementById("prepOpeningsInput").value, 10);
+          const date = document.getElementById("prepDateInput").value || todayISO();
+          const linkedId = document.getElementById("prepLinkedQuoteSelect").value;
+          const isDone = document.getElementById("prepDoneCheckbox").checked;
+
+          if (!clientName) {
+            showToast("يرجى إدخال اسم العميل للتحضير.", "warning");
+            return;
+          }
+          if (isNaN(openings) || openings < 1) {
+            showToast("يرجى إدخال عدد الفتحات بشكل صحيح.", "warning");
+            return;
+          }
+
+          let matchedQuote = null;
+          if (linkedId) {
+            matchedQuote = state.records.find(function (r) {
+              return r.id === linkedId && r.type === "quotation";
+            });
+          }
+          if (!matchedQuote) {
+            const norm = cleanClientName(clientName);
+            matchedQuote = state.records.find(function (r) {
+              return r.type === "quotation" && cleanClientName(r.clientName) === norm;
+            });
+          }
+
+          const creditedOwner = matchedQuote ? matchedQuote.createdBy : state.currentUser.name;
+
+          const prepItem = {
+            id: "p-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+            type: "preparation",
+            clientName: clientName,
+            openings: openings,
+            date: date,
+            preparedBy: state.currentUser.name,
+            creditedTo: creditedOwner,
+            status: isDone ? "تم التحضير" : "قيد الانتظار",
+            linkedQuotationId: matchedQuote ? matchedQuote.id : null
+          };
+
+          state.records.unshift(prepItem);
+          persistRecords(state.records);
+
+          document.getElementById("prepClientInput").value = "";
+          document.getElementById("prepOpeningsInput").value = "";
+          document.getElementById("prepLinkedQuoteSelect").value = "";
+
+          showToast(
+            "تم حفظ التحضير وتسجيل التنفيذ لصاحب المقايسة الأصلية (" + creditedOwner + ").",
+            "success"
+          );
+          renderMemberDashboard();
+        });
+
+        document.getElementById("reportDayPicker").addEventListener("change", function (e) {
+          state.selectedReportDay = e.target.value || todayISO();
+          renderManagerDashboard();
+        });
+
+        ["mgrFilterPerson", "mgrFilterType", "mgrFilterMonth"].forEach(function (id) {
+          document.getElementById(id).addEventListener("change", function () {
+            renderManagerTable();
+          });
+        });
+
+        document.getElementById("btnExportExcelCsv").addEventListener("click", exportCsvFile);
+
+        const canvasModal = document.getElementById("reportCanvasModal");
+        document.getElementById("btnDailyReportCanvas").addEventListener("click", function () {
+          renderDailyCanvasImage();
+          canvasModal.classList.remove("hidden");
+        });
+
+        document.getElementById("btnCloseCanvasModal").addEventListener("click", function () {
+          canvasModal.classList.add("hidden");
+        });
+
+        canvasModal.addEventListener("click", function (e) {
+          if (e.target === canvasModal) canvasModal.classList.add("hidden");
+        });
+
+        document.getElementById("btnDownloadCanvasPng").addEventListener("click", function () {
+          const canvas = document.getElementById("dailyReportCanvas");
+          if (!canvas) return;
+          const link = document.createElement("a");
+          link.download = "hamdy-haroun-daily-" + (state.selectedReportDay || todayISO()) + ".png";
+          link.href = canvas.toDataURL("image/png");
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast("تم تحميل صورة التقرير اليومي (PNG).", "success");
+        });
+
+        document.getElementById("btnResetDemoData").addEventListener("click", function () {
+          const demo = buildSeedRecords();
+          state.records = demo;
+          state.monthDrill = {};
+          state.fiveQuotesNotified = {};
+          persistRecords(demo);
+          showToast("تمت إعادة ضبط البيانات التجريبية.", "success");
+          renderManagerDashboard();
+        });
+
+        const codeModal = document.getElementById("codeViewerModal");
+        document.getElementById("btnShowCodeModal").addEventListener("click", function () {
+          document.getElementById("codeViewerPre").textContent =
+            "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          codeModal.classList.remove("hidden");
+        });
+
+        document.getElementById("btnCloseCodeModal").addEventListener("click", function () {
+          codeModal.classList.add("hidden");
+        });
+
+        codeModal.addEventListener("click", function (e) {
+          if (e.target === codeModal) codeModal.classList.add("hidden");
+        });
+
+        document.getElementById("btnCopySourceCode").addEventListener("click", function () {
+          const txt = document.getElementById("codeViewerPre").textContent;
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("تم نسخ الكود الكامل بنجاح.", "success");
+          } catch (err) {
+            showToast("تعذر النسخ التلقائي؛ يمكنك نسخ النص مباشرة.", "warning");
+          }
+        });
+
+        setInterval(updateFivePmBanner, 60000);
+      }
+
+      /* =====================================================================
+         9. التشغيل الفوري مع إظهار شاشة الأسماء دائماً أولاً
+         ===================================================================== */
+      function boot() {
+        state.currentUser = null;
+        state.selectedReportDay = todayISO();
+        refreshStorageBadges();
+        state.records = loadLocalRecords();
+        bindEvents();
+        renderView();
+        initFirebaseSync();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
